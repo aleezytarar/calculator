@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Programming Calculator</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #101827, #202b46);
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px 10px;
+}
+
+.calculator {
+    max-width: 650px;
+    margin: auto;
+    background: #182236;
+    border: 1px solid #344765;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 15px 45px #0006;
+}
+
+h2 {
+    color: #5eead4;
+    text-align: center;
+    font-weight: bold;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a9b9d2;
+    margin-bottom: 20px;
+}
+
+.display {
+    background: #0b1220;
+    color: #5eead4;
+    font-size: 28px;
+    text-align: right;
+    height: 70px;
+    border: 1px solid #425777;
+    margin-bottom: 12px;
+}
+
+.display:focus {
+    background: #0b1220;
+    color: #5eead4;
+    box-shadow: none;
+}
+
+select, input {
+    background-color: #0b1220 !important;
+    color: white !important;
+    border-color: #425777 !important;
+}
+
+label {
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+
+.result-box {
+    background: #0b1220;
+    border: 1px solid #344765;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.result-line {
+    margin: 8px 0;
+    color: #d5e3f7;
+}
+
+.result-line strong {
+    color: #5eead4;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.keypad button {
+    min-height: 48px;
+    background: #2a3954;
+    border: 0;
+    color: white;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.keypad button:hover {
+    background: #40577a;
+}
+
+.keypad .operator {
+    background: #6650a4;
+}
+
+.keypad .clear {
+    background: #d74760;
+}
+
+.keypad .equals {
+    background: #0dba91;
+    color: #061a17;
+}
+
+.btn-custom {
+    background: #0dba91;
+    color: #071a17;
+    font-weight: bold;
+}
+
+#status {
+    font-size: 13px;
+    color: #9fb2ce;
+    margin-top: 12px;
+}
+
+.update-box {
+    border: 1px solid #344765;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 18px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+@media (max-width: 400px) {
+    .calculator { padding: 14px; }
+    .keypad { gap: 5px; }
+    .keypad button { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+<div class="calculator">
+    <h2>Pro Programming Calculator</h2>
+    <p class="subtitle">Programmer tools • Number systems • Bitwise operations</p>
+
+    <label for="expression">Expression</label>
+    <input id="expression" class="form-control display"
+           type="text" placeholder="Example: 25 + 15"
+           autocomplete="off">
+
+    <div class="row g-3">
+        <div class="col-6">
+            <label for="base">Input number system</label>
+            <select id="base" class="form-select">
+                <option value="10">Decimal (DEC)</option>
+                <option value="2">Binary (BIN)</option>
+                <option value="8">Octal (OCT)</option>
+                <option value="16">Hexadecimal (HEX)</option>
+            </select>
+        </div>
+        <div class="col-6">
+            <label for="operation">Operation</label>
+            <select id="operation" class="form-select">
+                <option value="math">Arithmetic</option>
+                <option value="AND">AND</option>
+                <option value="OR">OR</option>
+                <option value="XOR">XOR</option>
+                <option value="NOT">NOT (32-bit)</option>
+                <option value="LSH">Left shift</option>
+                <option value="RSH">Right shift</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="secondWrap" class="mt-3">
+        <label for="second">Second number (for bitwise operations)</label>
+        <input id="second" class="form-control" placeholder="Example: 5">
+    </div>
+
+    <div class="keypad">
+        <button class="clear" onclick="clearAll()">AC</button>
+        <button onclick="backspace()">DEL</button>
+        <button onclick="addText('(')">(</button>
+        <button onclick="addText(')')">)</button>
+
+        <button onclick="addText('7')">7</button>
+        <button onclick="addText('8')">8</button>
+        <button onclick="addText('9')">9</button>
+        <button class="operator" onclick="addText('/')">÷</button>
+
+        <button onclick="addText('4')">4</button>
+        <button onclick="addText('5')">5</button>
+        <button onclick="addText('6')">6</button>
+        <button class="operator" onclick="addText('*')">×</button>
+
+        <button onclick="addText('1')">1</button>
+        <button onclick="addText('2')">2</button>
+        <button onclick="addText('3')">3</button>
+        <button class="operator" onclick="addText('-')">−</button>
+
+        <button onclick="addText('0')">0</button>
+        <button onclick="addText('A')">A</button>
+        <button onclick="addText('B')">B</button>
+        <button class="operator" onclick="addText('+')">+</button>
+
+        <button onclick="addText('C')">C</button>
+        <button onclick="addText('D')">D</button>
+        <button onclick="addText('E')">E</button>
+        <button onclick="addText('F')">F</button>
+
+        <button onclick="addText('FF')">FF</button>
+        <button onclick="addText('255')">255</button>
+        <button onclick="copyResult()">Copy</button>
+        <button class="equals" onclick="calculate()">=</button>
+    </div>
+
+    <div id="status" role="status">Ready.</div>
+
+    <div class="result-box">
+        <div class="result-line"><strong>Decimal:</strong> <span id="dec">—</span></div>
+        <div class="result-line"><strong>Binary:</strong> <span id="bin">—</span></div>
+        <div class="result-line"><strong>Octal:</strong> <span id="oct">—</span></div>
+        <div class="result-line"><strong>Hexadecimal:</strong> <span id="hex">—</span></div>
+    </div>
+
+    <div class="update-box">
+        <strong>Software information</strong>
+        <div>Installed version: <span id="version">1.0.0</span></div>
+        <div id="updateStatus">Update status: Not checked</div>
+        <button class="btn btn-sm btn-custom mt-2"
+                onclick="checkUpdate()">Check for update</button>
+        <p class="mt-2 mb-0">
+            Update checking requires a configured online update source.
+        </p>
+    </div>
+</div>
+
+<script>
+const expression = document.getElementById("expression");
+const baseSelect = document.getElementById("base");
+const operationSelect = document.getElementById("operation");
+const secondInput = document.getElementById("second");
+const statusBox = document.getElementById("status");
+
+let lastResult = 0n;
+
+function addText(value) {
+    expression.value += value;
+    expression.focus();
+}
+
+function clearAll() {
+    expression.value = "";
+    secondInput.value = "";
+    ["dec", "bin", "oct", "hex"].forEach(id => {
+        document.getElementById(id).textContent = "—";
+    });
+    statusBox.textContent = "Cleared.";
+}
+
+function backspace() {
+    expression.value = expression.value.slice(0, -1);
+    expression.focus();
+}
+
+function parseInteger(value, base) {
+    value = value.trim().replace(/_/g, "");
+    if (!value) throw new Error("Please enter a number.");
+
+    let sign = 1n;
+    if (value.startsWith("-")) {
+        sign = -1n;
+        value = value.slice(1);
+    } else if (value.startsWith("+")) {
+        value = value.slice(1);
+    }
+
+    const digits = "0123456789ABCDEF";
+    value = value.toUpperCase();
+
+    let result = 0n;
+    for (const ch of value) {
+        const digit = digits.indexOf(ch);
+        if (digit < 0 || digit >= base) {
+            throw new Error("Invalid digit for selected number system.");
+        }
+        result = result * BigInt(base) + BigInt(digit);
+    }
+    return result * sign;
+}
+
+// Safe integer arithmetic parser; no eval() or Function().
+function evaluateArithmetic(text, base) {
+    const tokens = text.match(
+        /(?:0X[0-9A-F]+|0B[01]+|[0-9A-F]+)|[()+*/%-]|-(?=\s*[0-9A-F(])/gi
+    );
+
+    if (!tokens || tokens.join("").replace(/\s/g, "") !==
+        text.replace(/\s/g, "").toUpperCase()) {
+        throw new Error("Invalid expression.");
+    }
+
+    let i = 0;
+
+    function atom() {
+        if (tokens[i] === "(") {
+            i++;
+            const value = sum();
+            if (tokens[i] !== ")") throw new Error("Missing closing bracket.");
+            i++;
+            return value;
+        }
+
+        if (tokens[i] === "-") {
+            i++;
+            return -atom();
+        }
+
+        const token = tokens[i++];
+        if (!token) throw new Error("Incomplete expression.");
+
+        if (/^0X/i.test(token)) return parseInteger(token.slice(2), 16);
+        if (/^0B/i.test(token)) return parseInteger(token.slice(2), 2);
+        return parseInteger(token, base);
+    }
+
+    function product() {
+        let value = atom();
+        while (["*", "/", "%"].includes(tokens[i])) {
+            const op = tokens[i++];
+            const right = atom();
+
+            if ((op === "/" || op === "%") && right === 0n) {
+                throw new Error("Cannot divide by zero.");
+            }
+
+            if (op === "*") value *= right;
+            if (op === "/") value /= right;
+            if (op === "%") value %= right;
+        }
+        return value;
+    }
+
+    function sum() {
+        let value = product();
+        while (tokens[i] === "+" || tokens[i] === "-") {
+            const op = tokens[i++];
+            const right = product();
+            value = op === "+" ? value + right : value - right;
+        }
+        return value;
+    }
+
+    const result = sum();
+    if (i !== tokens.length) throw new Error("Invalid expression.");
+    return result;
+}
+
+function calculate() {
+    try {
+        const base = Number(baseSelect.value);
+        const op = operationSelect.value;
+        let a;
+        let result;
+
+        if (op === "math") {
+            result = evaluateArithmetic(expression.value, base);
+        } else {
+            a = parseInteger(expression.value, base);
+            const b = parseInteger(secondInput.value || "0", base);
+
+            if (op === "AND") result = BigInt.asIntN(32, a) & BigInt.asIntN(32, b);
+            else if (op === "OR") result = BigInt.asIntN(32, a) | BigInt.asIntN(32, b);
+            else if (op === "XOR") result = BigInt.asIntN(32, a) ^ BigInt.asIntN(32, b);
+            else if (op === "NOT") result = BigInt.asIntN(32, ~BigInt.asIntN(32, a));
+            else if (op === "LSH") {
+                if (b < 0n || b > 31n) throw new Error("Shift must be 0–31.");
+                result = BigInt.asIntN(32, a) << b;
+                result = BigInt.asIntN(32, result);
+            }
+            else if (op === "RSH") {
+                if (b < 0n || b > 31n) throw new Error("Shift must be 0–31.");
+                result = BigInt.asIntN(32, a) >> b;
+            }
+        }
+
+        lastResult = result;
+        document.getElementById("dec").textContent = result.toString(10);
+        document.getElementById("bin").textContent = result.toString(2);
+        document.getElementById("oct").textContent = result.toString(8);
+        document.getElementById("hex").textContent = result.toString(16).toUpperCase();
+        statusBox.textContent = "Calculation successful.";
+    } catch (error) {
+        statusBox.textContent = error.message || "Invalid input.";
+    }
+}
+
+async function copyResult() {
+    try {
+        await navigator.clipboard.writeText(lastResult.toString());
+        statusBox.textContent = "Result copied.";
+    } catch {
+        statusBox.textContent = "Copy unavailable. Select the result and copy manually.";
+    }
+}
+
+function checkUpdate() {
+    document.getElementById("updateStatus").textContent =
+        "Update status: No update server configured.";
+}
+
+// Keep the interface responsive to keyboard input.
+expression.addEventListener("keydown", event => {
+    if (event.key === "Enter") calculate();
+    if (event.key === "Escape") clearAll();
+});
+</script>
+</body>
+</html>
+
+
+    
+</body>
+</html>
